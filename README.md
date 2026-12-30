@@ -1,84 +1,100 @@
-# MTL-SOLO-AI-052 — Intelligent Customer Enquiry Routing
+# Intelligent Customer Enquiry Routing
 
-**Mettelo Solo Project** | Artificial Intelligence | Beginner–Intermediate | 7–10 days | 1 participant
+**MTL-SOLO-AI-052 · Mettelo Solo Project · Artificial Intelligence · Beginner–Intermediate · 7–10 days · One participant**
 
-## Challenge
+## 1. What you are building
+
 A shared digital support inbox receives short queries about cards, transfers, accounts and payments. Manual routing slows responses and misdirected enquiries create rework. The manager wants a first-pass classifier with a human fallback.
 
-Classify incoming enquiries into existing intent categories and show when a prediction should be sent for manual review.
+Your task: **Classify incoming enquiries into existing intent categories and show when a prediction should be sent for manual review.**
 
-## Business decision
-Which categories can be reliably routed using a lightweight model, and which require human triage?
+**Who needs your work?** Customer support operations manager at a fictional retail bank. At the end, your evidence should help them answer: Which categories can be reliably routed using a lightweight model, and which require human triage?
 
-## Commissioned decision and success outcomes
-Retain manual triage, pilot limited automatic routing to selected queues, or revise the classifier. Low-confidence and out-of-scope queries must route to human review.
+This is a bounded, simulated professional assignment using published data. You are not expected to build a production system, and you do not need a team or a paid service.
 
-**Bounded delivery:** 8–12 declared intents from BANKING77, published train/test splits; create validation from training only; target ≥10 held-out examples per selected class if available; 10 separate authored unknown/ambiguous examples clearly labelled test fixtures.
+## 2. Start here: get the data
 
-| Metric | Formula / interpretation | Success target or reporting obligation |
-|---|---|---|
-| K1 — Macro-F1 | Mean per-intent F1 over declared test classes, scored before abstention; absent class noted. | Report both baseline and model; ≥0.75 proposed target. |
-| K2 — Automatic coverage | Accepted (not manual review) / all valid in-scope test queries. | Report; propose ≥70% only if K3 passes. |
-| K3 — Routed accuracy | Correct automatically routed queries / automatically routed queries; undefined if none. | ≥90% proposed pilot target; show denominator. |
-| K4 — Unknown handling | Unknown/ambiguous authored examples directed to review / 10. | Report ≥8/10 target; not estimate of live banking performance. |
+**Dataset:** [PolyAI BANKING77 (13,083 labelled banking customer-service queries, 77 intents)](https://huggingface.co/datasets/PolyAI/banking77).
 
-These are assignment-level evidence requirements and illustrative pilot targets, not promised performance. The success of the submission is shown by reproducible results, executed checks and a justified decision even if a prototype does not exceed its target.
+1. Open [BANKING77](https://huggingface.co/datasets/PolyAI/banking77) and read the dataset card. Download the published train/test files via **Files and versions**, or load them in Python:
+   ```python
+   from datasets import load_dataset
+   ds = load_dataset("PolyAI/banking77")
+   print(ds["train"].features)
+   print(ds["train"].features["label"].names)
+   print(ds["train"][0])
+   ```
+2. Choose 8–12 relevant intent labels and write the exact IDs and human-readable names to `config/intent_map.csv`. Review example utterances and map each intent to a fictional support queue.
+3. Retain the published test split untouched. Create validation only from training data. Aim for at least 10 held-out rows per chosen intent if available; write ten separate unknown/ambiguous test fixtures.
 
-## Core objectives
-1. Select and justify 8–12 intents; create a documented intent-to-queue mapping (fictional routing policy), profile class counts and check duplicates.
-2. Train a TF-IDF + logistic regression baseline. Optionally compare a local sentence-embedding classifier; use a validation split drawn only from training.
-3. Choose a confidence threshold using validation data and return a manual-review outcome below threshold; never supply banking advice or process transactions.
-4. Evaluate on the untouched published test subset using macro-F1, per-class precision/recall, confusion matrix, and classified coverage; inspect at least 10 errors.
-5. Package a CLI or small notebook demo accepting a query and returning intent, confidence and route/review decision. Test unknown and ambiguous inputs separately.
+**What to look for:** text (enquiry), label (integer intent mapped using dataset feature names); split. Intent names are from the dataset, not invented departments.
 
-## Official / published dataset
-[PolyAI BANKING77 (13,083 labelled banking customer-service queries, 77 intents)](https://huggingface.co/datasets/PolyAI/banking77)
+**Data scope:** 8–12 declared intents from BANKING77, published train/test splits; create validation from training only; target ≥10 held-out examples per selected class if available; 10 separate authored unknown/ambiguous examples clearly labelled test fixtures.
 
-CC BY 4.0; credit PolyAI and Casanueva et al., Efficient Intent Detection with Dual Sentence Encoders (2020); record any filtering.
+**Licence and attribution:** CC BY 4.0; credit PolyAI and Casanueva et al., Efficient Intent Detection with Dual Sentence Encoders (2020); record any filtering. Record the exact file, version, acquisition date, licence, hash where applicable and original source in your source manifest. Keep raw files locally; do not automatically publish them. See the [data guide](data/README.md) and [source register](data/SOURCE_REGISTER.md).
 
-Raw data is sourced from the provider using the acquisition instructions, not bundled in this specification repo. Use the specified manageable subset. Source metadata must be captured before analysis.
+## 3. Questions your work must answer
 
-## Required artefacts (D1–D6)
+1. Which enquiry types are most often confused?
+2. How many queries can be automatically routed, and how many of those are routed correctly?
+3. Can a confidence-based human-review route handle unfamiliar or ambiguous queries?
+
+These questions guide the analysis or build; the final recommendation should answer each with measured evidence, not assumed results.
+
+## 4. How to complete the project
+
+| Stage | What to do |
+|---|---|
+| 1. Explore the data | Count enquiries per intent, read examples and freeze the selection. Inspect training and test sizes; do not use test labels to tune. |
+| 2. Build a baseline | Predict the most frequent training intent, then build a TF-IDF plus logistic-regression classifier or comparable free method. |
+| 3. Create routing logic | Choose a confidence threshold using validation data only. Map high-confidence predictions to queues and everything uncertain to review. |
+| 4. Evaluate | Run both methods on the same test enquiries; report macro-F1, accuracy, per-class confusion, coverage and routed accuracy. Test the ten unknown fixtures separately. |
+| 5. Recommend | Review up to ten misroutes (all if fewer; highlight five where available) and recommend a supervised pilot or revision. |
+
+**First checkpoint:** You can print a real enquiry, its intent name and label ID, and produce a table of selected intent sizes.
+
+**Tools:** Python, pandas, datasets and scikit-learn. No LLM API is necessary. If you are new to the tools, start with the [guided walkthrough](project/GETTING_STARTED.md), which includes setup, checkpoints and troubleshooting. Learn the relevant concepts using [Scikit-learn text feature extraction](https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction) · [Classification metrics](https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics).
+
+## 5. What you must submit
+
 - **D1:** `config/intent_map.csv`, `config/splits.csv` — intent IDs and names, queue mapping, frozen split membership.
 - **D2:** `src/train.py`, `src/route.py` or equivalent — runnable classifier baseline/model, threshold, demo.
 - **D3:** `evaluation/predictions.csv`, `outputs/metrics.csv`, `outputs/confusion_matrix.png` — matched per-query evaluation, coverage/routed accuracy, per-class metrics.
 - **D4:** `docs/03-validation/test_results.csv` — executed T1–T5, separate unknown case results.
 - **D5:** `docs/04-handover/recommendation.md` — 5 reviewed errors, route policy, decision and limitations.
-- **D6:** `submission/FINAL_SUBMISSION.md` and `CONTRIBUTIONS.md` — final commit/tag, all D/AC/T/K evidence, setup commands, reviewer access and assistance declaration.
+- **D6:** `submission/FINAL_SUBMISSION.md` and `CONTRIBUTIONS.md` — final commit/tag, evidence links, run instructions and assistance disclosure.
 
-See [deliverable evidence requirements](project/DELIVERABLES.md).
+The [deliverables guide](project/DELIVERABLES.md) specifies the contents and evidence required for each deliverable. An editable report or runnable code is required where specified; screenshots alone are not enough.
 
-## Recommended stack
-Python, pandas, scikit-learn, Hugging Face datasets; optional local sentence-transformers.
+## 6. How you know you have finished
 
-The core solution must be achievable without a required paid API, cloud subscription or production deployment. A local/free equivalent is acceptable. Timebox optional extensions; do not expand the scope.
+- Official test set is not used to select models or thresholds; report class counts.
+- Predictions map to documented categories; uncertain/unsupported inputs can be reviewed.
+- Macro-F1 and coverage are reported with test denominators; no claim of production reliability.
+- No real customer data, secrets or external account actions.
+- All five specified validation tests have recorded results (pass, fail or blocked with evidence).
+- All required metrics have measured values and denominators, and the recommendation follows the evidence.
+- Another person can reproduce the work from your instructions.
 
-## Start here
-- [Business case study](project/BUSINESS_CONTEXT.md)
-- [Project brief](project/PROJECT_BRIEF.md)
-- [Required deliverables](project/DELIVERABLES.md)
-- [Acceptance criteria](project/ACCEPTANCE_CRITERIA.md)
-- [Repository structure](project/REPOSITORY_STRUCTURE.md)
-- [Data acquisition and source licence](data/README.md)
-- [Solo contribution standard](CONTRIBUTIONS.md)
-- [Submission guide](submission/SUBMISSION_GUIDE.md)
-- [Final submission template](submission/FINAL_SUBMISSION.md)
+**Metrics to report:** Macro-F1; Automatic coverage; Routed accuracy; Unknown handling. See [success metrics and targets](project/SUCCESS_METRICS.md) for exact formulas and proposed decision thresholds. A model that misses a proposed target can still be a good submission if evidence is honest and the decision is justified; do not invent results.
 
-- [Requirements and traceability](project/REQUIREMENTS_TRACEABILITY.md)
-- [Success metrics](project/SUCCESS_METRICS.md)
-- [Assessment rubric](project/ASSESSMENT_RUBRIC.md)
-- [Local build guide](project/LOCAL_BUILD_GUIDE.md)
-- [Data source register](data/SOURCE_REGISTER.md)
+**Illustrative example (not actual data):** If 80/100 queries are automatically routed and 74 are correct, coverage=80%, routed accuracy=92.5%; 20 go to review. Report accuracy before abstention separately.
 
-## Repository identity
+## 7. Where to find the detailed instructions
 
-Catalogue ID: `MTL-SOLO-AI-052`. Intended canonical repository name: `MTL-SOLO-AI-052-customer-enquiry-routing`. Until the GitHub repository is renamed, its current URL remains valid.
+| Read when | Document |
+|---|---|
+| Before you begin | [Guided walkthrough](project/GETTING_STARTED.md) • [Business case study](project/BUSINESS_CONTEXT.md) |
+| Planning your work | [Project brief](project/PROJECT_BRIEF.md) • [Requirements and traceability](project/REQUIREMENTS_TRACEABILITY.md) • [Repository structure](project/REPOSITORY_STRUCTURE.md) |
+| Building | [Local build guide](project/LOCAL_BUILD_GUIDE.md) • [Deliverables](project/DELIVERABLES.md) |
+| Testing your work | [Success metrics](project/SUCCESS_METRICS.md) • [Acceptance criteria](project/ACCEPTANCE_CRITERIA.md) |
+| Before submitting | [Assessment rubric](project/ASSESSMENT_RUBRIC.md) • [Submission guide](submission/SUBMISSION_GUIDE.md) |
 
-## Solo submission
-This repository is the challenge specification. Create your own delivery repository named `MTL-SOLO-AI-052-<your-handle>` (or equivalent), invite your designated Mettelo reviewer, follow the repository structure, complete the final submission template, tag `v1.0-mettelo-submission`, and submit its URL. Work independently and declare external or AI-assisted contributions. Do not submit credentials or large raw files.
+## 8. Submit your own work
 
-## Scope boundary
-No banking transactions, live inboxes, autonomous customer advice or paid model APIs. Benchmark enquiry distributions need not represent a specific bank.
+This is the master challenge repository. Create your own delivery repository named `MTL-SOLO-AI-052-<your-handle>` (or equivalent), follow the repository structure, invite your designated Mettelo reviewer, complete the [final submission template](submission/FINAL_SUBMISSION.md), tag `v1.0-mettelo-submission` and submit its URL. Follow the [solo contribution standard](CONTRIBUTIONS.md); declare assistance and do not commit credentials, environments or large raw files.
+
+**Scope boundary:** No banking transactions, live inboxes, autonomous customer advice or paid model APIs. Benchmark enquiry distributions need not represent a specific bank.
 
 ---
 **Mettelo — Built for What’s Next**
