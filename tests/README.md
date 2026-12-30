@@ -1,7 +1,3 @@
-# Validation tests
+# Testing
 
-Implement or document checks with expected results, actual results and evidence paths:
-- Official test set is not used to select models or thresholds; report class counts.
-- Predictions map to documented categories; uncertain/unsupported inputs can be reviewed.
-- Macro-F1 and coverage are reported with test denominators; no claim of production reliability.
-- No real customer data, secrets or external account actions.
+Execute T1–T5 defined in [acceptance criteria](../project/ACCEPTANCE_CRITERIA.md). Keep any synthetic logic fixtures explicitly labelled and separate from observed data. Record actual results in [test-results template](../docs/03-validation/test_results.csv), and include reproducible test code or independent checks as appropriate.

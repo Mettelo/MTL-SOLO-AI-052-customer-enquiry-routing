@@ -1,12 +1,13 @@
-# Validation and evidence
+# Validation and assurance
 
-## Your required work
-Evaluate on the untouched published test subset using macro-F1, per-class precision/recall, confusion matrix, and classified coverage; inspect at least 10 errors.
+Run all tests in [acceptance criteria](../../project/ACCEPTANCE_CRITERIA.md), complete `test_results.csv` with actual results, and attach independently calculated evidence. Record evaluator, timestamp, environment, defects and retests. Do not convert NOT RUN to PASS without proof.
 
-## Evidence to record
-- Decisions and rationale specific to the project
-- Actual source/implementation or evidence paths
-- Findings, validation results and limitations (do not invent outcomes)
+| Test ID | Procedure | Expected observable result |
+|---|---|---|
+| T1 Split | Check exact text/normalized duplicates across splits and model fit inputs. | No test used to choose intent/threshold/model; overlap audited/excluded or explicitly controlled. |
+| T2 Threshold boundary | Score immediately below, equal and above frozen threshold. | Below => review; equal policy stated and reproducible. |
+| T3 Blank/unknown input | Blank and 10 labelled out-of-scope examples. | Blank always reviewed/rejected; unknown results reported, no bank advice. |
+| T4 Label integrity | Manually verify five predictions against official intent label map and route mapping. | All mappings consistent. |
+| T5 Repeat evaluation | Re-run frozen evaluation with same code/version/seed. | Same case count, metric calculation and documented any model nondeterminism. |
 
-## Participant notes
-Complete this document during delivery; replace these prompts with evidence.
+Report K1–K4 per [success metrics](../../project/SUCCESS_METRICS.md).

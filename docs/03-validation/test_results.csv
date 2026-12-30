@@ -1,0 +1,6 @@
+test_id,procedure,expected,actual,evidence_path,status,defect,retest_date
+"T1 Split","Check exact text/normalized duplicates across splits and model fit inputs.","No test used to choose intent/threshold/model; overlap audited/excluded or explicitly controlled.","","","NOT RUN","",""
+"T2 Threshold boundary","Score immediately below, equal and above frozen threshold.","Below => review; equal policy stated and reproducible.","","","NOT RUN","",""
+"T3 Blank/unknown input","Blank and 10 labelled out-of-scope examples.","Blank always reviewed/rejected; unknown results reported, no bank advice.","","","NOT RUN","",""
+"T4 Label integrity","Manually verify five predictions against official intent label map and route mapping.","All mappings consistent.","","","NOT RUN","",""
+"T5 Repeat evaluation","Re-run frozen evaluation with same code/version/seed.","Same case count, metric calculation and documented any model nondeterminism.","","","NOT RUN","",""

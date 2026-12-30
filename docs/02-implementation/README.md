@@ -1,14 +1,7 @@
-# Implementation
+# Implementation and output contract
 
-## Your required work
-Train a TF-IDF + logistic regression baseline. Optionally compare a local sentence-embedding classifier; use a validation split drawn only from training.
+`src/train.py`, `src/route.py` or equivalent — runnable classifier baseline/model, threshold, demo.
 
-Choose a confidence threshold using validation data and return a manual-review outcome below threshold; never supply banking advice or process transactions.
+`evaluation/predictions.csv`: query_id, split, method, truth_intent, predicted_intent, score, route, review_reason, correct; keep truth separate from runtime. `outputs/routing_demo.csv`: query_id, candidate_intent, score, queue, review_required.
 
-## Evidence to record
-- Decisions and rationale specific to the project
-- Actual source/implementation or evidence paths
-- Findings, validation results and limitations (do not invent outcomes)
-
-## Participant notes
-Complete this document during delivery; replace these prompts with evidence.
+Record exact runnable commands or report refresh instructions, tested versions, inputs, method, output lineage and any deviations. All paths refer to the participant's delivery repository.
