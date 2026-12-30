@@ -1,4 +1,4 @@
-# Project Brief — MTL-SOLO-AI-002
+# Project Brief — MTL-SOLO-AI-052
 
 ## 1. Business context
 A shared digital support inbox receives short queries about cards, transfers, accounts and payments. Manual routing slows responses and misdirected enquiries create rework. The manager wants a first-pass classifier with a human fallback.

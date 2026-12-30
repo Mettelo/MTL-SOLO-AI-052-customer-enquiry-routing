@@ -1,4 +1,4 @@
-# MTL-SOLO-AI-002 — Intelligent Customer Enquiry Routing
+# MTL-SOLO-AI-052 — Intelligent Customer Enquiry Routing
 
 **Mettelo Solo Project** | Artificial Intelligence | Beginner–Intermediate | 7–10 days | 1 participant
 
@@ -70,8 +70,12 @@ The core solution must be achievable without a required paid API, cloud subscrip
 - [Local build guide](project/LOCAL_BUILD_GUIDE.md)
 - [Data source register](data/SOURCE_REGISTER.md)
 
+## Repository identity
+
+Catalogue ID: `MTL-SOLO-AI-052`. Intended canonical repository name: `MTL-SOLO-AI-052-customer-enquiry-routing`. Until the GitHub repository is renamed, its current URL remains valid.
+
 ## Solo submission
-This repository is the challenge specification. Create your own delivery repository named `MTL-SOLO-AI-002-<your-handle>` (or equivalent), invite your designated Mettelo reviewer, follow the repository structure, complete the final submission template, tag `v1.0-mettelo-submission`, and submit its URL. Work independently and declare external or AI-assisted contributions. Do not submit credentials or large raw files.
+This repository is the challenge specification. Create your own delivery repository named `MTL-SOLO-AI-052-<your-handle>` (or equivalent), invite your designated Mettelo reviewer, follow the repository structure, complete the final submission template, tag `v1.0-mettelo-submission`, and submit its URL. Work independently and declare external or AI-assisted contributions. Do not submit credentials or large raw files.
 
 ## Scope boundary
 No banking transactions, live inboxes, autonomous customer advice or paid model APIs. Benchmark enquiry distributions need not represent a specific bank.
