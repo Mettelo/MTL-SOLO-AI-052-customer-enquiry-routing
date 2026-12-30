@@ -14,6 +14,15 @@ This is a bounded, simulated professional assignment using published data. You a
 
 ## 2. Start here: get the data
 
+**Download first:** [Data download and access guide](data/DOWNLOAD_GUIDE.md) — direct file links, alternate publisher routes, exact file choices, large-file handling and first data check.
+
+- [Train Parquet (295 kB)](https://huggingface.co/datasets/PolyAI/banking77/resolve/8eed2b348ec07d40ffbe91dcc4718e2f0f977714/data/train-00000-of-00001.parquet?download=true)
+- [Test Parquet (93 kB)](https://huggingface.co/datasets/PolyAI/banking77/resolve/8eed2b348ec07d40ffbe91dcc4718e2f0f977714/data/test-00000-of-00001.parquet?download=true)
+
+**No Hugging Face login/download button required:** use direct [original train CSV](https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/train.csv) and [original test CSV](https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/test.csv), or the [existing Mettelo ZIP](data/raw/banking77_complete.zip) after checking provenance.
+
+
+
 **Dataset:** [PolyAI BANKING77 (13,083 labelled banking customer-service queries, 77 intents)](https://huggingface.co/datasets/PolyAI/banking77).
 
 1. Open [BANKING77](https://huggingface.co/datasets/PolyAI/banking77) and read the dataset card. Download the published train/test files via **Files and versions**, or load them in Python:

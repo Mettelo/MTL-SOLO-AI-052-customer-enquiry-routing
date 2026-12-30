@@ -1,5 +1,8 @@
 # Data Sources and Acquisition
 
+**Start with [Download and access guide](DOWNLOAD_GUIDE.md).** It contains direct/alternative source links and the data readiness gate.
+
+
 ## Required dataset
 **PolyAI BANKING77 (13,083 labelled banking customer-service queries, 77 intents)**
 
